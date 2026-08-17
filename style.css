@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, #7c3aed 0, transparent 35%),
+    radial-gradient(circle at bottom right, #0ea5e9 0, transparent 32%),
+    #111827;
+}
+
+#calculator {
+  width: min(100%, 390px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  background: rgba(20, 27, 43, 0.96);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+#display {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  padding: 32px 28px 20px;
+  border: 0;
+  outline: 0;
+  background: linear-gradient(135deg, #26324a, #182033);
+  color: #f8fafc;
+  font: 500 clamp(2.5rem, 10vw, 4.2rem) / 1.15 Arial, sans-serif;
+  letter-spacing: -0.05em;
+  text-align: right;
+}
+
+#display::placeholder {
+  color: #94a3b8;
+}
+
+#keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 22px;
+}
+
+button {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  background: #334155;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 5px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  font: 600 clamp(1.35rem, 5vw, 1.8rem) / 1 Arial, sans-serif;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover {
+  background: #475569;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 8px 16px rgba(0, 0, 0, 0.24);
+  transform: translateY(-2px);
+}
+
+button:active {
+  background: #1e293b;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+  transform: translateY(1px) scale(0.97);
+}
+
+button:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.operator-btn {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+}
+
+.operator-btn:hover {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+.operator-btn:active {
+  background: #c2410c;
+}
+
+/* Keep the result key visually distinct without requiring HTML changes. */
+#keys button:nth-child(16) {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+#keys button:nth-child(16):hover {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 14px;
+  }
+
+  #calculator {
+    border-radius: 22px;
+  }
+
+  #display {
+    min-height: 112px;
+    padding: 26px 22px 16px;
+  }
+
+  #keys {
+    gap: 9px;
+    padding: 16px;
+  }
+
+  button {
+    border-radius: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
