@@ -7,10 +7,28 @@ display.value="";
 }
 function calculate(){
   try{
-    const expression = display.value
+    let expression = display.value
+      .replace(/π/g, "Math.PI")
+      .replace(/\be\b/g, "Math.E")
+      .replace(/log\(/g, "Math.log10(")
+      .replace(/ln\(/g, "Math.log(")
+      .replace(/sin\(/g, "Math.sin(")
+      .replace(/cos\(/g, "Math.cos(")
+      .replace(/tan\(/g, "Math.tan(")
+      .replace(/√\(/g, "Math.sqrt(")
+      .replace(/∛\(/g, "Math.cbrt(")
+      .replace(/exp\(/g, "Math.exp(")
       .replace(/%/g, "/100")
       .replace(/Math\.(PI|E)/g, "Math.$1");
-    if (!expression || !/^[0-9+\-*/().\sMathPIE]+$/.test(expression)) {
+    const openBrackets = (expression.match(/\(/g) || []).length;
+    const closeBrackets = (expression.match(/\)/g) || []).length;
+    if (closeBrackets > openBrackets) throw new Error("Invalid expression");
+    expression += ")".repeat(openBrackets - closeBrackets);
+    const safeExpression = expression.replace(
+      /Math\.(PI|E|log10|log|sin|cos|tan|sqrt|cbrt|exp)/g,
+      "M"
+    );
+    if (!expression || !/^[0-9+\-*/().\sM]+$/.test(safeExpression)) {
       throw new Error("Invalid expression");
     }
     const result = Function(`"use strict"; return (${expression})`)();
@@ -31,19 +49,25 @@ function getCurrentValue() {
 
 function applyFunction(name) {
   try {
+    const expressionFunctions = {
+      log: "log(",
+      ln: "ln(",
+      sqrt: "√(",
+      cbrt: "∛(",
+      sin: "sin(",
+      cos: "cos(",
+      tan: "tan(",
+      exp: "exp("
+    };
+    if (expressionFunctions[name]) {
+      appendToDisplay(expressionFunctions[name]);
+      return;
+    }
     const value = getCurrentValue();
     const functions = {
       square: number => number ** 2,
       cube: number => number ** 3,
-      sqrt: Math.sqrt,
-      cbrt: Math.cbrt,
-      log: Math.log10,
-      ln: Math.log,
-      sin: Math.sin,
-      cos: Math.cos,
-      tan: Math.tan,
       reciprocal: number => 1 / number,
-      exp: Math.exp,
       abs: Math.abs,
       factorial
     };
