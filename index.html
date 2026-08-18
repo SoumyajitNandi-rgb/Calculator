@@ -5,32 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculator</title>
   <link rel="stylesheet" href="style.css">
+ </head>
+<body>
   <div id="calculator">
     <input id="display" readonly>
     <div id="keys">
-      <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
-      <button onclick="appendToDisplay('7')">7</button>
-      <button onclick="appendToDisplay('8')">8</button>
-      <button onclick="appendToDisplay('9')">9</button>
-      <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
-      <button onclick="appendToDisplay('4')">4</button>
-      <button onclick="appendToDisplay('5')">5</button>
-      <button onclick="appendToDisplay('6')">6</button>
-      <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
-      <button onclick="appendToDisplay('1')">1</button>
-      <button onclick="appendToDisplay('2')">2</button>
-      <button onclick="appendToDisplay('3')">3</button>
-      <button onclick="appendToDisplay('/')" class="operator-btn">/</button> 
-      <button onclick="appendToDisplay('0')">0</button>
-      <button onclick="appendToDisplay('.')">.</button>
-      <button onclick="calculate()">=</button>
-      <button onclick="clearDisplay()" class="operator-btn">C</button>
+      <!-- Everyday calculator keys -->
+      <button onclick="clearDisplay()" class="normal-key operator-btn">AC</button>
+      <button onclick="deleteLast()" class="normal-key operator-btn">⌫</button>
+      <button onclick="toggleSign()" class="normal-key operator-btn">+/−</button>
+      <button onclick="appendToDisplay('/')" class="normal-key operator-btn">÷</button>
+      <button onclick="appendToDisplay('7')" class="normal-key">7</button>
+      <button onclick="appendToDisplay('8')" class="normal-key">8</button>
+      <button onclick="appendToDisplay('9')" class="normal-key">9</button>
+      <button onclick="appendToDisplay('*')" class="normal-key operator-btn">×</button>
+      <button onclick="appendToDisplay('4')" class="normal-key">4</button>
+      <button onclick="appendToDisplay('5')" class="normal-key">5</button>
+      <button onclick="appendToDisplay('6')" class="normal-key">6</button>
+      <button onclick="appendToDisplay('-')" class="normal-key operator-btn">−</button>
+      <button onclick="appendToDisplay('1')" class="normal-key">1</button>
+      <button onclick="appendToDisplay('2')" class="normal-key">2</button>
+      <button onclick="appendToDisplay('3')" class="normal-key">3</button>
+      <button onclick="calculate()" class="normal-key">=</button>
+      <button onclick="toggleScientific()" class="normal-key operator-btn">ƒx</button>
+      <button onclick="appendToDisplay('0')" class="normal-key">0</button>
+      <button onclick="appendToDisplay('.')" class="normal-key">.</button>
+      <button onclick="appendToDisplay('+')" class="normal-key operator-btn">+</button>
 
+      <!-- Shown only after ƒx is pressed. -->
+      <button hidden class="scientific-key" onclick="toggleScientific()">123</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay('(')">(</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay(')')">)</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay('**')">xʸ</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay('Math.PI')">π</button>
+      <button hidden class="scientific-key" onclick="applyFunction('square')">x²</button>
+      <button hidden class="scientific-key" onclick="applyFunction('cube')">x³</button>
+      <button hidden class="scientific-key" onclick="applyFunction('sqrt')">√x</button>
+      <button hidden class="scientific-key" onclick="applyFunction('cbrt')">∛x</button>
+      <button hidden class="scientific-key" onclick="applyFunction('log')">log</button>
+      <button hidden class="scientific-key" onclick="applyFunction('ln')">ln</button>
+      <button hidden class="scientific-key" onclick="applyFunction('sin')">sin</button>
+      <button hidden class="scientific-key" onclick="applyFunction('cos')">cos</button>
+      <button hidden class="scientific-key" onclick="applyFunction('tan')">tan</button>
+      <button hidden class="scientific-key" onclick="applyFunction('factorial')">x!</button>
+      <button hidden class="scientific-key" onclick="applyFunction('reciprocal')">1/x</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay('Math.E')">e</button>
+      <button hidden class="scientific-key" onclick="appendToDisplay('%')">%</button>
+      <button hidden class="scientific-key" onclick="applyFunction('exp')">eˣ</button>
+      <button hidden class="scientific-key" onclick="applyFunction('abs')">|x|</button>
     </div>
   </div>
-</head>
-<script src="index.js"></script>
-<body>
-  
+  <script src="index.js"></script>
 </body>
 </html>
